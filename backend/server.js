@@ -4,8 +4,17 @@ import connectToDatabse from "./mongodb/mongodb.js";
 
 const PORT = common.PORT || 5500;
 
-app.listen(PORT, async () => {
-  console.log(`server working at port ${PORT}`);
+const startServer = async () => {
+  try {
+    await connectToDatabse();
 
-  await connectToDatabse();
-});
+    app.listen(PORT, () => {
+      console.log(`Server working at port ${PORT}`);
+    });
+  } catch (error) {
+    console.error("Server startup failed:", error.message);
+    process.exit(1);
+  }
+};
+
+startServer();
